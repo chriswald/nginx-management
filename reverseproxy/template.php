@@ -16,7 +16,7 @@ server {
 	$ports = explode(",", $inPort);
 	foreach ($ports as $port)
 	{
-		echo "listen\t\t$port ssl http2;";
+		echo "listen\t\t$port ssl http2;\n";
 		echo "listen\t\t[::]:$port ssl http2;";
 	}
 	?>
@@ -34,8 +34,7 @@ server {
 
 	location / {
 		proxy_pass <?php echo $outUrl; ?>;
-		proxy_set_header Upgrade $http_upgrade;
-		proxy_set_header Connection "upgrade";
+		include snippets/proxy.conf;
 	}
 }
 

@@ -14,6 +14,12 @@ then
 	read -p "Server names: " serverNames
 fi
 
+if [ ! -f /etc/nginx/snippets/proxy.conf ]
+then
+        cp $scriptDir/proxy.conf /etc/nginx/snippets/proxy.conf
+        echo "Copied proxy.conf to /etc/nginx/snippets/proxy.conf"
+fi
+
 $scriptDir/../shared/getcert.sh $hostname $serverNames
 
 php $scriptDir/template.php $hostname $port $outUrl $serverNames > /etc/nginx/sites-available/$hostname.conf
