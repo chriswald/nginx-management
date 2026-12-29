@@ -16,10 +16,11 @@ server {
 	$ports = explode(",", $inPort);
 	foreach ($ports as $port)
 	{
-		echo "listen\t\t$port ssl http2;\n";
-		echo "listen\t\t[::]:$port ssl http2;";
+		echo "listen\t\t$port ssl;\n";
+		echo "listen\t\t[::]:$port ssl;";
 	}
 	?>
+	http2 on;
 
 	<?php
 	if (strlen($serverNames) !== 0)

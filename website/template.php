@@ -11,8 +11,9 @@
 ?>
 
 server {
-	listen          <?php echo $port; ?> ssl http2;
-	listen          [::]:<?php echo $port; ?> ssl http2;
+	listen          <?php echo $port; ?> ssl;
+	listen          [::]:<?php echo $port; ?> ssl;
+	http2 on;
 	root            /var/www/<?php echo $rootFolder?>;
 	index           index.php index.html;
 	<?php
